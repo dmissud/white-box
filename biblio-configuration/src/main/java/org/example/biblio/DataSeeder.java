@@ -9,6 +9,8 @@ import org.example.biblio.domain.Book;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
+
 @Component
 @RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
@@ -30,8 +32,9 @@ public class DataSeeder implements CommandLineRunner {
         Book b2 = bookService.ajouterLivre("ISBN-2", "Domain Driven Design", "Eric Evans");
         Book b3 = bookService.ajouterLivre("ISBN-3", "Clean Code", "Uncle Bob");
 
-        // 3. Initial Loan
-        loanService.emprunter(a1.getId(), b1.getId());
+        // 3. Initial Loans
+        loanService.emprunter(a1.getId(), b1.getId()); // Emprunt en cours (normal)
+        loanService.emprunter(a2.getId(), b2.getId(), LocalDate.now().minusWeeks(3)); // Emprunt EN RETARD (prévu il y a 1 semaine)
 
         System.out.println("Data seeding completed.");
     }

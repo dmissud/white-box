@@ -22,12 +22,17 @@ public class LoanService {
 
     @Transactional
     public Loan emprunter(Long adherentId, Long bookId) {
+        return emprunter(adherentId, bookId, LocalDate.now());
+    }
+
+    @Transactional
+    public Loan emprunter(Long adherentId, Long bookId, LocalDate dateEmprunt) {
         Adherent adherent = adherentRepository.findById(adherentId)
                 .orElseThrow(() -> new IllegalArgumentException("Adhérent non trouvé."));
         Book book = bookRepository.findById(bookId)
                 .orElseThrow(() -> new IllegalArgumentException("Livre non trouvé."));
         
-        Loan loan = new Loan(adherent, book, LocalDate.now());
+        Loan loan = new Loan(adherent, book, dateEmprunt);
         return loanRepository.save(loan);
     }
 
