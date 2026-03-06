@@ -1,7 +1,7 @@
 package org.example.biblio.application;
 
 import org.example.biblio.domain.Book;
-import org.example.biblio.domain.BookRepository;
+import org.example.biblio.domain.ports.out.BookPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,7 +18,7 @@ import static org.mockito.Mockito.when;
 class BookServiceTest {
 
     @Mock
-    private BookRepository bookRepository;
+    private BookPort bookPort;
 
     @InjectMocks
     private BookService bookService;
@@ -26,7 +26,7 @@ class BookServiceTest {
     @Test
     void shouldThrowException_WhenIsbnAlreadyExists() {
         String isbn = "978-1234567890";
-        when(bookRepository.existsByIsbn(isbn)).thenReturn(true);
+        when(bookPort.existsByIsbn(isbn)).thenReturn(true);
 
         assertThatThrownBy(() -> bookService.ajouterLivre(isbn, "New", "Author"))
             .isInstanceOf(IllegalArgumentException.class)

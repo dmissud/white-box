@@ -1,7 +1,8 @@
 package org.example.biblio.exposition;
 
 import lombok.RequiredArgsConstructor;
-import org.example.biblio.application.AdherentService;
+import org.example.biblio.application.ports.in.AdherentUseCase;
+import org.example.biblio.application.ports.in.LoanUseCase;
 import org.example.biblio.domain.Adherent;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -10,29 +11,29 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/adherents")
 @RequiredArgsConstructor
 public class AdherentController {
-    private final AdherentService adherentService;
-    private final org.example.biblio.application.LoanService loanService;
+    private final AdherentUseCase adherentUseCase;
+    private final LoanUseCase loanUseCase;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Adherent inscrire(@RequestBody AdherentRequest request) {
-        return adherentService.inscrire(request.getNom(), request.getEmail(), request.getAge());
+        return adherentUseCase.inscrire(request.getNom(), request.getEmail(), request.getAge());
     }
 
     @GetMapping
     public java.util.List<Adherent> findAll() {
-        return adherentService.findAll();
+        return adherentUseCase.findAll();
     }
 
     @GetMapping("/{id}")
     public Adherent findById(@PathVariable Long id) {
-        return adherentService.findById(id)
+        return adherentUseCase.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Adhérent non trouvé"));
     }
 
     @GetMapping("/{id}/history")
     public java.util.List<org.example.biblio.domain.Loan> getHistory(@PathVariable Long id) {
-        return loanService.getAdherentHistory(id);
+        return loanUseCase.getAdherentHistory(id);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

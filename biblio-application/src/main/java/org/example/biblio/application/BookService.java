@@ -1,8 +1,9 @@
 package org.example.biblio.application;
 
 import lombok.RequiredArgsConstructor;
+import org.example.biblio.application.ports.in.BookUseCase;
 import org.example.biblio.domain.Book;
-import org.example.biblio.domain.BookRepository;
+import org.example.biblio.domain.ports.out.BookPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,27 +12,31 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
-public class BookService {
-    private final BookRepository bookRepository;
+public class BookService implements BookUseCase {
+    private final BookPort bookPort;
 
+    @Override
     @Transactional
     public Book ajouterLivre(String isbn, String titre, String auteur) {
-        if (bookRepository.existsByIsbn(isbn)) {
+        if (bookPort.existsByIsbn(isbn)) {
             throw new IllegalArgumentException("ISBN déjà présent");
         }
         Book book = new Book(isbn, titre, auteur);
-        return bookRepository.save(book);
+        return bookPort.save(book);
     }
 
+    @Override
     public List<Book> findAll() {
-        return bookRepository.findAll();
+        return bookPort.findAll();
     }
 
+    @Override
     public List<Book> search(String query) {
-        return bookRepository.findByTitreContainingIgnoreCaseOrAuteurContainingIgnoreCase(query, query);
+        return bookPort.findByTitreContainingIgnoreCaseOrAuteurContainingIgnoreCase(query, query);
     }
 
+    @Override
     public Optional<Book> findById(Long id) {
-        return bookRepository.findById(id);
+        return bookPort.findById(id);
     }
 }

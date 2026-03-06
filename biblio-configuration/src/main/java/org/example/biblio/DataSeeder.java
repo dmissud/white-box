@@ -1,9 +1,9 @@
 package org.example.biblio;
 
 import lombok.RequiredArgsConstructor;
-import org.example.biblio.application.AdherentService;
-import org.example.biblio.application.BookService;
-import org.example.biblio.application.LoanService;
+import org.example.biblio.application.ports.in.AdherentUseCase;
+import org.example.biblio.application.ports.in.BookUseCase;
+import org.example.biblio.application.ports.in.LoanUseCase;
 import org.example.biblio.domain.Adherent;
 import org.example.biblio.domain.Book;
 import org.springframework.boot.CommandLineRunner;
@@ -15,26 +15,26 @@ import java.time.LocalDate;
 @RequiredArgsConstructor
 public class DataSeeder implements CommandLineRunner {
 
-    private final AdherentService adherentService;
-    private final BookService bookService;
-    private final LoanService loanService;
+    private final AdherentUseCase adherentUseCase;
+    private final BookUseCase bookUseCase;
+    private final LoanUseCase loanUseCase;
 
     @Override
     public void run(String... args) throws Exception {
         System.out.println("Seeding data...");
 
         // 1. Adherents
-        Adherent a1 = adherentService.inscrire("Alice", "alice@example.com", 20);
-        Adherent a2 = adherentService.inscrire("Bob", "bob@example.com", 30);
+        Adherent a1 = adherentUseCase.inscrire("Alice", "alice@example.com", 20);
+        Adherent a2 = adherentUseCase.inscrire("Bob", "bob@example.com", 30);
 
         // 2. Books
-        Book b1 = bookService.ajouterLivre("ISBN-1", "Introduction to TDD", "Kent Beck");
-        Book b2 = bookService.ajouterLivre("ISBN-2", "Domain Driven Design", "Eric Evans");
-        Book b3 = bookService.ajouterLivre("ISBN-3", "Clean Code", "Uncle Bob");
+        Book b1 = bookUseCase.ajouterLivre("ISBN-1", "Introduction to TDD", "Kent Beck");
+        Book b2 = bookUseCase.ajouterLivre("ISBN-2", "Domain Driven Design", "Eric Evans");
+        Book b3 = bookUseCase.ajouterLivre("ISBN-3", "Clean Code", "Uncle Bob");
 
         // 3. Initial Loans
-        loanService.emprunter(a1.getId(), b1.getId()); // Emprunt en cours (normal)
-        loanService.emprunter(a2.getId(), b2.getId(), LocalDate.now().minusWeeks(3)); // Emprunt EN RETARD (prévu il y a 1 semaine)
+        loanUseCase.emprunter(a1.getId(), b1.getId()); // Emprunt en cours (normal)
+        loanUseCase.emprunter(a2.getId(), b2.getId(), LocalDate.now().minusWeeks(3)); // Emprunt EN RETARD (prévu il y a 1 semaine)
 
         System.out.println("Data seeding completed.");
     }

@@ -1,7 +1,8 @@
 package org.example.biblio.exposition;
 
 import lombok.RequiredArgsConstructor;
-import org.example.biblio.application.BookService;
+import org.example.biblio.application.ports.in.BookUseCase;
+import org.example.biblio.application.ports.in.LoanUseCase;
 import org.example.biblio.domain.Book;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -10,34 +11,34 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/books")
 @RequiredArgsConstructor
 public class BookController {
-    private final BookService bookService;
-    private final org.example.biblio.application.LoanService loanService;
+    private final BookUseCase bookUseCase;
+    private final LoanUseCase loanUseCase;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Book ajouter(@RequestBody BookRequest request) {
-        return bookService.ajouterLivre(request.getIsbn(), request.getTitre(), request.getAuteur());
+        return bookUseCase.ajouterLivre(request.getIsbn(), request.getTitre(), request.getAuteur());
     }
 
     @GetMapping
     public java.util.List<Book> findAll() {
-        return bookService.findAll();
+        return bookUseCase.findAll();
     }
 
     @GetMapping("/search")
     public java.util.List<Book> search(@RequestParam String query) {
-        return bookService.search(query);
+        return bookUseCase.search(query);
     }
 
     @GetMapping("/{id}")
     public Book findById(@PathVariable Long id) {
-        return bookService.findById(id)
+        return bookUseCase.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Livre non trouvé"));
     }
 
     @GetMapping("/{id}/history")
     public java.util.List<org.example.biblio.domain.Loan> getHistory(@PathVariable Long id) {
-        return loanService.getBookHistory(id);
+        return loanUseCase.getBookHistory(id);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

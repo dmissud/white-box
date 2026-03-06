@@ -1,7 +1,7 @@
 package org.example.biblio.exposition;
 
 import lombok.RequiredArgsConstructor;
-import org.example.biblio.application.LoanService;
+import org.example.biblio.application.ports.in.LoanUseCase;
 import org.example.biblio.domain.Loan;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -10,22 +10,22 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/loans")
 @RequiredArgsConstructor
 public class LoanController {
-    private final LoanService loanService;
+    private final LoanUseCase loanUseCase;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Loan emprunter(@RequestBody LoanRequest request) {
-        return loanService.emprunter(request.getAdherentId(), request.getBookId());
+        return loanUseCase.emprunter(request.getAdherentId(), request.getBookId());
     }
 
     @PatchMapping("/{id}/return")
     public Loan retourner(@PathVariable Long id) {
-        return loanService.retourner(id);
+        return loanUseCase.retourner(id);
     }
 
     @GetMapping("/overdue")
     public java.util.List<Loan> getOverdue() {
-        return loanService.getOverdueLoans();
+        return loanUseCase.getOverdueLoans();
     }
 
     @ExceptionHandler(IllegalStateException.class)
