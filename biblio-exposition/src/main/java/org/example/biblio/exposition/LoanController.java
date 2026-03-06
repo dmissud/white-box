@@ -23,6 +23,11 @@ public class LoanController {
         return loanService.retourner(id);
     }
 
+    @GetMapping("/overdue")
+    public java.util.List<Loan> getOverdue() {
+        return loanService.getOverdueLoans();
+    }
+
     @ExceptionHandler(IllegalStateException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public String handleIllegalStateException(IllegalStateException e) {

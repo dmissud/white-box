@@ -16,4 +16,12 @@ public class AdherentService {
         Adherent adherent = new Adherent(nom, email, age);
         return adherentRepository.save(adherent);
     }
+
+    public java.util.List<Adherent> findAll() {
+        return adherentRepository.findAll();
+    }
+
+    public java.util.Optional<Adherent> findById(Long id) {
+        return adherentRepository.findById(id);
+    }
 }

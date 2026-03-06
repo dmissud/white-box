@@ -26,10 +26,10 @@ class BookServiceTest {
     @Test
     void shouldThrowException_WhenIsbnAlreadyExists() {
         String isbn = "978-1234567890";
-        when(bookRepository.findByIsbn(isbn)).thenReturn(Optional.of(new Book(isbn, "Existing", "Author")));
+        when(bookRepository.existsByIsbn(isbn)).thenReturn(true);
 
         assertThatThrownBy(() -> bookService.ajouterLivre(isbn, "New", "Author"))
             .isInstanceOf(IllegalArgumentException.class)
-            .hasMessage("Un livre avec cet ISBN existe déjà.");
+            .hasMessage("ISBN déjà présent");
     }
 }

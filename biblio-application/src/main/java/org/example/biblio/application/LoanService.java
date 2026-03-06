@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -36,5 +37,17 @@ public class LoanService {
                 .orElseThrow(() -> new IllegalArgumentException("Emprunt non trouvé."));
         loan.retourner(LocalDate.now());
         return loanRepository.save(loan);
+    }
+
+    public List<Loan> getBookHistory(Long bookId) {
+        return loanRepository.findByBookId(bookId);
+    }
+
+    public List<Loan> getAdherentHistory(Long adherentId) {
+        return loanRepository.findByAdherentId(adherentId);
+    }
+
+    public java.util.List<Loan> getOverdueLoans() {
+        return loanRepository.findByDateRetourEffectiveIsNullAndDateRetourPrevueBefore(java.time.LocalDate.now());
     }
 }
