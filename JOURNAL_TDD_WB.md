@@ -11,3 +11,9 @@ Ce document trace les cycles Red-Green-Refactor pour l'implémentation du projet
 - **PHASE GREEN** : Implémenter la logique de validation dans le constructeur de l'entité `Adherent`.
 - **PHASE REFACTOR** : Extraction de la logique de validation dans une méthode privée `validate()`.
 
+## Itération 3 : US-Base-2 - Catalogue de Livres
+- **PHASE RED** : Tests unitaires sur `Book` (obligations) et `BookService` (unicité ISBN avec Mocks).
+- **PHASE GREEN** : Implémentation du contrôle d'unicité dans `BookService`.
+- **PHASE REFACTOR** : Validation du modèle riche pour l'entité `Book`.
+
+
