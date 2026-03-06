@@ -26,6 +26,12 @@ Ce document trace les cycles Red-Green-Refactor pour l'implémentation du projet
 - **PHASE GREEN** : Implémentation de `retourner()` dans l'entité `Loan`.
 - **PHASE REFACTOR** : Orchestration dans `LoanService` avec `@Transactional`.
 
+## Itération 6 : Phase Finale & Seeding
+- **SEVEN** : Mise en place de `DataSeeder` pour initialiser le système.
+- **FINAL** : Revue globale de l'architecture Hexagonale et du Domaine.
+- **ÉTAT FINAL** : Système prêt pour l'implémentation des US métier par les participants.
+
+
 
 
 
