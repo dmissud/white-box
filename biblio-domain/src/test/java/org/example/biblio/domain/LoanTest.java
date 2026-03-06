@@ -9,7 +9,7 @@ class LoanTest {
     @Test
     void shouldCreateLoan_WhenBookIsAvailable() {
         Adherent adherent = new Adherent("Jean", "jean@email.com", 25);
-        Book book = new Book("123", "Title", "Author");
+        Book book = new Book("123", "Title", "Author", Categorie.TOUS_PUBLICS);
         
         Loan loan = new Loan(adherent, book, LocalDate.now());
         
@@ -22,7 +22,7 @@ class LoanTest {
     void shouldThrowException_WhenBookIsUnavailable() {
         Adherent adherent1 = new Adherent("Jean", "jean@email.com", 25);
         Adherent adherent2 = new Adherent("Paul", "paul@email.com", 30);
-        Book book = new Book("123", "Title", "Author");
+        Book book = new Book("123", "Title", "Author", Categorie.TOUS_PUBLICS);
         
         new Loan(adherent1, book, LocalDate.now()); // First loan
         
@@ -34,7 +34,7 @@ class LoanTest {
     @Test
     void shouldMakeBookAvailable_WhenReturned() {
         Adherent adherent = new Adherent("Jean", "jean@email.com", 25);
-        Book book = new Book("123", "Title", "Author");
+        Book book = new Book("123", "Title", "Author", Categorie.TOUS_PUBLICS);
         Loan loan = new Loan(adherent, book, LocalDate.now());
         
         loan.retourner(LocalDate.now());

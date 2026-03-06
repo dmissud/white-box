@@ -1,6 +1,7 @@
 package org.example.biblio.application;
 
 import org.example.biblio.domain.Book;
+import org.example.biblio.domain.Categorie;
 import org.example.biblio.domain.ports.out.BookPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,7 +29,7 @@ class BookServiceTest {
         String isbn = "978-1234567890";
         when(bookPort.existsByIsbn(isbn)).thenReturn(true);
 
-        assertThatThrownBy(() -> bookService.ajouterLivre(isbn, "New", "Author"))
+        assertThatThrownBy(() -> bookService.ajouterLivre(isbn, "New", "Author", Categorie.TOUS_PUBLICS))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("ISBN déjà présent");
     }
