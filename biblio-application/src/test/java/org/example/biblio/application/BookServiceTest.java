@@ -1,7 +1,8 @@
 package org.example.biblio.application;
 
 import org.example.biblio.domain.Book;
-import org.example.biblio.infrastructure.BookRepository;
+import org.example.biblio.domain.BookRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

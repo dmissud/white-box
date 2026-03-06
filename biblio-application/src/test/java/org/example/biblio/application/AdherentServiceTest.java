@@ -6,7 +6,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.example.biblio.application.AdherentService;
-import org.example.biblio.infrastructure.AdherentRepository;
+import org.example.biblio.domain.Adherent;
+import org.example.biblio.domain.AdherentRepository;
+import org.junit.jupiter.api.BeforeEach;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;

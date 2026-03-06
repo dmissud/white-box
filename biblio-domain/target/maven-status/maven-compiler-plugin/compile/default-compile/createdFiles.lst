@@ -1,0 +1,6 @@
+org/example/biblio/domain/Loan.class
+org/example/biblio/domain/LoanRepository.class
+org/example/biblio/domain/BookRepository.class
+org/example/biblio/domain/Book.class
+org/example/biblio/domain/AdherentRepository.class
+org/example/biblio/domain/Adherent.class

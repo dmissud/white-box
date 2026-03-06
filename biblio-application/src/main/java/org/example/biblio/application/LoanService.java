@@ -2,11 +2,11 @@ package org.example.biblio.application;
 
 import lombok.RequiredArgsConstructor;
 import org.example.biblio.domain.Adherent;
+import org.example.biblio.domain.AdherentRepository;
 import org.example.biblio.domain.Book;
+import org.example.biblio.domain.BookRepository;
 import org.example.biblio.domain.Loan;
-import org.example.biblio.infrastructure.AdherentRepository;
-import org.example.biblio.infrastructure.BookRepository;
-import org.example.biblio.infrastructure.LoanRepository;
+import org.example.biblio.domain.LoanRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

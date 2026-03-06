@@ -2,7 +2,7 @@ package org.example.biblio.application;
 
 import lombok.RequiredArgsConstructor;
 import org.example.biblio.domain.Adherent;
-import org.example.biblio.infrastructure.AdherentRepository;
+import org.example.biblio.domain.AdherentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
