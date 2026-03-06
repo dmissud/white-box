@@ -16,4 +16,10 @@ Ce document trace les cycles Red-Green-Refactor pour l'implémentation du projet
 - **PHASE GREEN** : Implémentation du contrôle d'unicité dans `BookService`.
 - **PHASE REFACTOR** : Validation du modèle riche pour l'entité `Book`.
 
+## Itération 4 : US-Base-3 - Premier Emprunt
+- **PHASE RED** : Test unitaire `LoanTest` vérifiant qu'un livre ne peut être emprunté deux fois.
+- **PHASE GREEN** : Implémentation de la logique de disponibilité dans le constructeur de `Loan` (modèle riche).
+- **PHASE REFACTOR** : Le livre gère lui-même son état de disponibilité.
+
+
 

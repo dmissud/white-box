@@ -27,4 +27,8 @@ public class Book {
         this.titre = titre;
         this.auteur = auteur;
     }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
 }

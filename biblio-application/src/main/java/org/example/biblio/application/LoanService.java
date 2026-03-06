@@ -1,0 +1,32 @@
+package org.example.biblio.application;
+
+import lombok.RequiredArgsConstructor;
+import org.example.biblio.domain.Adherent;
+import org.example.biblio.domain.Book;
+import org.example.biblio.domain.Loan;
+import org.example.biblio.infrastructure.AdherentRepository;
+import org.example.biblio.infrastructure.BookRepository;
+import org.example.biblio.infrastructure.LoanRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+
+@Service
+@RequiredArgsConstructor
+public class LoanService {
+    private final LoanRepository loanRepository;
+    private final AdherentRepository adherentRepository;
+    private final BookRepository bookRepository;
+
+    @Transactional
+    public Loan emprunter(Long adherentId, Long bookId) {
+        Adherent adherent = adherentRepository.findById(adherentId)
+                .orElseThrow(() -> new IllegalArgumentException("Adhérent non trouvé."));
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new IllegalArgumentException("Livre non trouvé."));
+        
+        Loan loan = new Loan(adherent, book, LocalDate.now());
+        return loanRepository.save(loan);
+    }
+}
