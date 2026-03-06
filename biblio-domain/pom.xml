@@ -10,4 +10,11 @@
     </parent>
     <artifactId>biblio-domain</artifactId>
     <name>biblio-domain</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+        </dependency>
+    </dependencies>
 </project>
