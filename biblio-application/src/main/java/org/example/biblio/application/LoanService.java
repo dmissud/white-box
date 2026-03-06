@@ -29,4 +29,12 @@ public class LoanService {
         Loan loan = new Loan(adherent, book, LocalDate.now());
         return loanRepository.save(loan);
     }
+
+    @Transactional
+    public Loan retourner(Long loanId) {
+        Loan loan = loanRepository.findById(loanId)
+                .orElseThrow(() -> new IllegalArgumentException("Emprunt non trouvé."));
+        loan.retourner(LocalDate.now());
+        return loanRepository.save(loan);
+    }
 }

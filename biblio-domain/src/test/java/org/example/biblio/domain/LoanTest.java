@@ -30,4 +30,16 @@ class LoanTest {
             .isInstanceOf(IllegalStateException.class)
             .hasMessage("Le livre est déjà emprunté.");
     }
+
+    @Test
+    void shouldMakeBookAvailable_WhenReturned() {
+        Adherent adherent = new Adherent("Jean", "jean@email.com", 25);
+        Book book = new Book("123", "Title", "Author");
+        Loan loan = new Loan(adherent, book, LocalDate.now());
+        
+        loan.retourner(LocalDate.now());
+        
+        assertThat(book.isDisponible()).isTrue();
+        assertThat(loan.getDateRetourEffective()).isNotNull();
+    }
 }

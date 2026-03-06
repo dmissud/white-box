@@ -21,5 +21,11 @@ Ce document trace les cycles Red-Green-Refactor pour l'implémentation du projet
 - **PHASE GREEN** : Implémentation de la logique de disponibilité dans le constructeur de `Loan` (modèle riche).
 - **PHASE REFACTOR** : Le livre gère lui-même son état de disponibilité.
 
+## Itération 5 : US-Base-4 - Retour & État
+- **PHASE RED** : Extension de `LoanTest` pour vérifier que `retourner()` repasse `disponible` à `true`.
+- **PHASE GREEN** : Implémentation de `retourner()` dans l'entité `Loan`.
+- **PHASE REFACTOR** : Orchestration dans `LoanService` avec `@Transactional`.
+
+
 
 

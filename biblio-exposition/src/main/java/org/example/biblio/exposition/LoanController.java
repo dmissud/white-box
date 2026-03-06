@@ -18,6 +18,11 @@ public class LoanController {
         return loanService.emprunter(request.getAdherentId(), request.getBookId());
     }
 
+    @PatchMapping("/{id}/return")
+    public Loan retourner(@PathVariable Long id) {
+        return loanService.retourner(id);
+    }
+
     @ExceptionHandler(IllegalStateException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public String handleIllegalStateException(IllegalStateException e) {
