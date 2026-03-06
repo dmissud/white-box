@@ -154,3 +154,14 @@ sequenceDiagram
     Service-->>Controller: List<Loan>
     Controller-->>Client: 200 OK (JSON Liste de prêts)
 ```
+
+## 3. Stratégie de Tests Existants (White Box)
+
+La stratégie de test pour la "Boîte Blanche" se concentre sur une isolation forte de chaque composant pour faciliter le ciblage des erreurs :
+
+*   **Tests Unitaires du Domaine :** Les entités (ex: `Adherent`, `Book`, `Loan`) sont testées de manière totalement isolée de tout framework pour valider les pures règles métier (validation d'âge minimum, contraintes de format, vérification de la disponibilité d'un livre).
+*   **Tests Unitaires de l'Application (Use Cases) :** Les services applicatifs (ex: `AdherentService`, `BookService`) sont testés en isolation. Pour ce faire, nous utilisons le framework **Mockito** afin de créer des "Bouchons intelligents" (Mocks) des Ports Sortants (`AdherentPort`, `BookPort`).
+    *   *Exemple :* Dans `BookServiceTest`, on vérifie le comportement conditionnel du service (lever une exception si l'ISBN existe déjà). On dicte au mock son comportement (`when(bookPort.existsByIsbn(...)).thenReturn(true)`) et on vérifie si des méthodes précises ont bien été appelées (`verify(bookPort, times(1)).save(...)`).
+*   **Bilan de l'approche :**
+    *   **Avantages :** Permet de localiser extrêmement vite un bug (si un test unitaire échoue, le problème se situe exactement dans la classe testée). Les tests s'exécutent très rapidement.
+    *   **Inconvénients :** Induit un couplage fort entre le test et l'implémentation interne (Test structurel). Lors d'une modification profonde du comportement interne d'une classe (même si le résultat fonctionnel reste le même), il est fréquent de devoir réécrire (ou adapter) les mocks (bouchons) dans les tests associés.
