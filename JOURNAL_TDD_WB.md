@@ -42,6 +42,12 @@ Ce document trace les cycles Red-Green-Refactor pour l'implémentation du projet
 - **Réalisation** : Ajout de `findAll`, `findById`, `search` et `history` dans les services et contrôleurs.
 - **Résultat** : L'API respecte désormais l'intégralité des spécifications REST.
 
+### Itération 8 : Gestion des Emprunts en Retard
+- **Besoin** : Pouvoir tester l'endpoint `/api/loans/overdue` avec des données réelles.
+- **Action** : Ajout d'une surcharge `emprunter(..., LocalDate dateEmprunt)` dans `LoanService`.
+- **Réalisation** : Mise à jour du `DataSeeder` pour créer un emprunt daté d'il y a 3 semaines.
+- **Résultat** : Les tests d'intégration et l'API affichent désormais correctement les retards au démarrage.
+
 ## Conclusion
 
 Le système est complet et respecte les principes DDD et l'architecture hexagonale.
