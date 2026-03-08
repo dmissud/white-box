@@ -49,4 +49,26 @@ class AdherentTest {
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("L'adulte responsable doit être majeur.");
     }
+
+    @Test
+    void shouldAllowMinorToBorrowNonAdultBook() {
+        Adherent parent = new Adherent("Parent", "p@email.com", 40);
+        Adherent minor = new Adherent("Enfant", "e@email.com", 12, parent);
+        
+        Book bookEnfant = new Book("isbn1", "titre", "auteur", org.example.biblio.domain.Categorie.ENFANT);
+        Book bookTous = new Book("isbn2", "titre", "auteur", org.example.biblio.domain.Categorie.TOUS_PUBLICS);
+        
+        assertThat(minor.peutEmprunter(bookEnfant)).isTrue();
+        assertThat(minor.peutEmprunter(bookTous)).isTrue();
+    }
+
+    @Test
+    void shouldDenyMinorToBorrowAdultBook() {
+        Adherent parent = new Adherent("Parent", "p@email.com", 40);
+        Adherent minor = new Adherent("Enfant", "e@email.com", 12, parent);
+        
+        Book bookAdulte = new Book("isbn3", "titre", "auteur", org.example.biblio.domain.Categorie.ADULTE);
+        
+        assertThat(minor.peutEmprunter(bookAdulte)).isFalse();
+    }
 }
