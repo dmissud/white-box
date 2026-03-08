@@ -53,4 +53,24 @@ class LoanServiceTest {
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("Un mineur ne peut pas emprunter un livre pour adulte.");
     }
+
+    @Test
+    void shouldThrowException_WhenAdultBorrowsButChildHasOverdueLoan() {
+        // Arrange
+        Book bookTousPublics = new Book("ISBN-999", "Livre normal", "Auteur", Categorie.TOUS_PUBLICS);
+        
+        when(adherentPort.findById(1L)).thenReturn(Optional.of(parent));
+        when(bookPort.findById(3L)).thenReturn(Optional.of(bookTousPublics));
+        
+        // Simuler la récupération des enfants du parent
+        when(adherentPort.findByAdulteResponsableId(1L)).thenReturn(java.util.List.of(minor));
+        
+        // Simuler que cet enfant a un retard
+        when(loanPort.hasOverdueLoans(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(java.time.LocalDate.class))).thenReturn(true);
+
+        // Act & Assert
+        assertThatThrownBy(() -> loanService.emprunter(1L, 3L))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("Emprunt refusé : un mineur à charge a un emprunt en retard.");
+    }
 }

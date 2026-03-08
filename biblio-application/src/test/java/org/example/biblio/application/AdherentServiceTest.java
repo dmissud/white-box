@@ -1,4 +1,4 @@
-package org.example.biblio.domain;
+package org.example.biblio.application;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
