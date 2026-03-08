@@ -24,11 +24,34 @@ class AdherentServiceTest {
     private AdherentService adherentService;
 
     @Test
-    void shouldCallRepository_WhenInscribing() {
+    void shouldCallRepository_WhenInscribingAdult() {
         when(adherentPort.save(any(Adherent.class))).thenAnswer(i -> i.getArguments()[0]);
 
-        adherentService.inscrire("Jean", "jean@email.com", 25);
+        adherentService.inscrire("Jean", "jean@email.com", 25, null);
 
         verify(adherentPort).save(any(Adherent.class));
+    }
+
+    @Test
+    void shouldCallRepository_WhenInscribingMinorWithValidParent() {
+        Adherent parent = new Adherent("Parent", "parent@email.com", 40);
+        when(adherentPort.findByEmail("parent@email.com")).thenReturn(java.util.Optional.of(parent));
+        when(adherentPort.save(any(Adherent.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        adherentService.inscrire("Enfant", "enfant@email.com", 14, "parent@email.com");
+
+        verify(adherentPort).findByEmail("parent@email.com");
+        verify(adherentPort).save(any(Adherent.class));
+    }
+
+    @Test
+    void shouldThrowException_WhenInscribingMinorWithUnknownParent() {
+        when(adherentPort.findByEmail("unknown@email.com")).thenReturn(java.util.Optional.empty());
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> 
+            adherentService.inscrire("Enfant", "enfant@email.com", 14, "unknown@email.com")
+        )
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessage("Parent introuvable.");
     }
 }

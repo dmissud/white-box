@@ -28,9 +28,25 @@ class AdherentTest {
     }
 
     @Test
-    void shouldThrowException_WhenAgeIsUnder18() {
-        assertThatThrownBy(() -> new Adherent("Petit Jean", "pj@email.com", 15))
+    void shouldThrowException_WhenMinorHasNoParent() {
+        assertThatThrownBy(() -> new Adherent("Petit Jean", "pj@email.com", 15, null))
             .isInstanceOf(IllegalArgumentException.class)
-            .hasMessage("L'adhérent doit être majeur pour une inscription standard.");
+            .hasMessage("Un mineur doit être rattaché à un adulte responsable.");
+    }
+
+    @Test
+    void shouldCreateMinor_WhenParentIsProvided() {
+        Adherent parent = new Adherent("Papa Jean", "papa@email.com", 45);
+        Adherent minor = new Adherent("Petit Jean", "pj@email.com", 15, parent);
+        assertThat(minor.getNom()).isEqualTo("Petit Jean");
+    }
+
+    @Test
+    void shouldThrowException_WhenParentIsAlsoMinor() {
+        Adherent grandParent = new Adherent("Grand", "g@email.com", 45);
+        Adherent jeuneParent = new Adherent("Jeune", "jeune@email.com", 17, grandParent);
+        assertThatThrownBy(() -> new Adherent("Petit Jean", "pj@email.com", 15, jeuneParent))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("L'adulte responsable doit être majeur.");
     }
 }
